@@ -1,54 +1,112 @@
-/* Personal visual layer. Keep template and content files untouched. */
+/* Song Dynasty Materiality Layer — Day (Ru Celadon + Xuan Paper) & Night (She Inkstone + Su Song Clockwork) */
 
 :root {
-  --site-ink: #434c50;
-  --site-ink-soft: #415466;
-  --site-paper: #f5f7f4;
-  --site-panel: #ffffff;
-  --site-line: #d7e0dc;
-  --site-coral: #738896;
-  --site-teal: #167c80;
-  --site-mist: #e7f0ec;
-  --global-bg-color: var(--site-paper);
-  --global-footer-bg-color: var(--site-ink);
-  --global-border-color: var(--site-line);
-  --global-text-color: var(--site-ink);
-  --global-text-color-light: #71818b;
-  --global-base-color: var(--site-teal);
-  --global-link-color: var(--site-teal);
-  --global-link-color-hover: var(--site-coral);
-  --global-link-color-visited: var(--site-teal);
-  --global-masthead-link-color: var(--site-ink);
-  --global-masthead-link-color-hover: var(--site-coral);
+  --song-font-serif: "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --song-font-sans: "Avenir Next", "PingFang SC", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Day: Ru Celadon glaze + archival Xuan paper */
+  --song-hero-a: #cadbd6;
+  --song-hero-b: #d8e5e1;
+  --song-hero-c: #dde8e4;
+  --song-sheet: #f6f5ef;
+  --song-panel: #fbfaf6;
+  --song-ink: #182325;
+  --song-ink-soft: #3f5154;
+  --song-ink-muted: #58696c;
+  --song-rule: rgba(24, 35, 37, 0.16);
+  --song-rule-strong: rgba(24, 35, 37, 0.30);
+  --song-accent: #1d514b;
+  --song-accent-hover: #143c37;
+  --song-accent-ink: #f6f5ef;
+  --song-gold: #a9813f;
+  --song-seal: #9e2f26;
+  --song-colophon: rgba(43, 77, 94, 0.78);
+  --song-nav-bg: rgba(214, 228, 223, 0.90);
+  --song-portrait-frame: rgba(24, 35, 37, 0.24);
+  --song-portrait-bg: rgba(255, 255, 255, 0.22);
+  --song-grain-opacity: 0.042;
+  --song-grain-blend: multiply;
+
+  /* Map AcademicPages global tokens so subpages match seamlessly */
+  --global-bg-color: var(--song-sheet);
+  --global-footer-bg-color: #162224;
+  --global-border-color: var(--song-rule);
+  --global-text-color: var(--song-ink);
+  --global-text-color-light: var(--song-ink-muted);
+  --global-base-color: var(--song-accent);
+  --global-link-color: var(--song-accent);
+  --global-link-color-hover: var(--song-gold);
+  --global-link-color-visited: var(--song-accent);
+  --global-masthead-link-color: var(--song-ink);
+  --global-masthead-link-color-hover: var(--song-gold);
+}
+
+html[data-theme="dark"] {
+  /* Night: She Inkstone + mineral slate */
+  --song-hero-a: #08151a;
+  --song-hero-b: #0b1c22;
+  --song-hero-c: #0e242c;
+  --song-sheet: #11242b;
+  --song-panel: #152b33;
+  --song-ink: #f1f2ec;
+  --song-ink-soft: #c4d2d1;
+  --song-ink-muted: #93a7a8;
+  --song-rule: rgba(241, 242, 236, 0.14);
+  --song-rule-strong: rgba(241, 242, 236, 0.28);
+  --song-accent: #c9a461;
+  --song-accent-hover: #d8b779;
+  --song-accent-ink: #08151a;
+  --song-gold: #c9a461;
+  --song-colophon: rgba(201, 164, 97, 0.82);
+  --song-nav-bg: rgba(9, 23, 28, 0.90);
+  --song-portrait-frame: rgba(201, 164, 97, 0.42);
+  --song-portrait-bg: rgba(255, 255, 255, 0.04);
+  --song-grain-opacity: 0.055;
+  --song-grain-blend: screen;
+
+  --global-bg-color: var(--song-sheet);
+  --global-footer-bg-color: #08151a;
+  --global-border-color: var(--song-rule);
+  --global-text-color: var(--song-ink);
+  --global-text-color-light: var(--song-ink-muted);
+  --global-base-color: var(--song-accent);
+  --global-link-color: var(--song-accent);
+  --global-link-color-hover: var(--song-ink);
+  --global-link-color-visited: var(--song-accent);
+  --global-masthead-link-color: var(--song-ink);
+  --global-masthead-link-color-hover: var(--song-gold);
 }
 
 html {
-  background: var(--site-paper);
+  background-color: var(--song-sheet);
 }
 
 body {
-  background:
-    linear-gradient(90deg, rgba(22, 124, 128, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
-    var(--site-paper);
-  color: var(--site-ink);
-  font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
-  letter-spacing: 0.01em;
+  background-color: var(--song-sheet);
+  background-image: none;
+  color: var(--song-ink);
+  font-family: var(--song-font-sans);
+  letter-spacing: 0.005em;
+  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1), color 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Masthead (single-line borderless feel across hero and subpages) */
 .masthead {
-  background: rgba(245, 247, 244, 0.94);
-  box-shadow: 0 8px 24px rgba(23, 42, 58, 0.06);
+  background: var(--song-nav-bg);
+  border-bottom: 1px solid var(--song-rule);
+  box-shadow: none;
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
 
   &::after {
-    background: var(--site-coral);
-    height: 2px;
+    display: none;
   }
 }
 
 .masthead__inner-wrap {
-  padding-top: 0.85em;
-  padding-bottom: 0.85em;
+  padding-top: 0.8em;
+  padding-bottom: 0.8em;
 }
 
 .masthead__menu-item {
@@ -56,22 +114,29 @@ body {
 
   a {
     position: relative;
-    color: var(--site-ink-soft);
-    font-size: 0.86em;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: var(--song-ink-soft);
+    font-size: 0.88em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
 
     &::after {
       position: absolute;
       right: 0;
-      bottom: -0.45em;
+      bottom: -0.35em;
       left: 0;
-      height: 2px;
-      background: #738896;
+      height: 1px;
+      background: var(--song-gold);
       content: "";
       transform: scaleX(0);
       transform-origin: right;
-      transition: transform 0.25s ease;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--song-ink);
     }
 
     &:hover::after,
@@ -83,12 +148,11 @@ body {
 
   &--lg a {
     display: inline-block;
-    color: #434c50;
-    font-family: Georgia, serif;
-    font-size: 1.15em;
-    letter-spacing: 0;
-    text-transform: none;
-    transition: color 0.25s ease, letter-spacing 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
+    color: var(--song-ink);
+    font-family: var(--song-font-serif);
+    font-size: 1.18em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
 
     &::after {
       display: none;
@@ -96,124 +160,419 @@ body {
 
     &:hover,
     &:focus-visible {
-      color: #434c50;
-      letter-spacing: 0.035em;
-      text-shadow: 0 0 14px rgba(115, 136, 150, 0.4);
-      transform: translateY(-1px);
+      color: var(--song-gold);
     }
   }
 }
 
 .masthead__menu-item.selected a,
 .masthead__menu-item.selected a:hover {
-  color: var(--site-coral);
-  border-bottom-color: var(--site-coral);
+  color: var(--song-ink);
+  border-bottom-color: transparent;
 }
 
+.greedy-nav {
+  background: transparent;
+}
+
+.greedy-nav .hidden-links {
+  background: var(--song-panel);
+  border-color: var(--song-rule);
+}
+
+/* ===================================================================== */
+/* SONG HOME HERO (Ru Celadon Ice-Crackle Day / Su Song Clockwork Night) */
+/* ===================================================================== */
+
+.song-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding: 5.75rem 0 4.5rem;
+  border-bottom: 1px solid var(--song-rule);
+  background:
+    radial-gradient(ellipse 68% 60% at 72% 28%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(166deg, var(--song-hero-a) 0%, var(--song-hero-b) 54%, var(--song-hero-c) 100%);
+  transition: border-color 280ms ease;
+}
+
+html[data-theme="dark"] .song-hero {
+  background:
+    radial-gradient(ellipse 62% 58% at 76% 42%, rgba(201, 164, 97, 0.08) 0%, rgba(201, 164, 97, 0) 66%),
+    linear-gradient(162deg, var(--song-hero-a) 0%, var(--song-hero-b) 54%, var(--song-hero-c) 100%);
+}
+
+.song-material-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--song-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: var(--song-grain-blend);
+}
+
+.song-hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.song-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.song-hero__main {
+  max-width: 720px;
+}
+
+.song-hero__identity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.song-portrait-mat {
+  flex-shrink: 0;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid var(--song-portrait-frame);
+  background: var(--song-portrait-bg);
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    border-color: var(--song-gold);
+  }
+}
+
+.song-portrait-img {
+  display: block;
+  width: 108px;
+  height: 108px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 3px;
+}
+
+.song-hero__name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--song-ink);
+  font-family: var(--song-font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.song-seal-inline {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.song-seal-sm {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.25rem;
+}
+
+.song-hero__role {
+  margin-top: 0.25rem;
+  color: var(--song-ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.song-hero__meta {
+  margin-top: 0.2rem;
+  color: var(--song-ink-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.song-hero__slogan {
+  margin: 0;
+  color: var(--song-ink);
+  font-family: var(--song-font-serif);
+  font-size: clamp(2.15rem, 4.6vw, 3.65rem);
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+}
+
+.song-hero__slogan-zh {
+  display: inline-block;
+  letter-spacing: 0.01em;
+}
+
+.song-hero__actions {
+  margin-top: 2.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.song-btn-primary {
+  display: inline-block;
+  padding: 0.72rem 1.5rem;
+  border-radius: 4px;
+  background-color: var(--song-accent);
+  color: var(--song-accent-ink) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--song-accent-hover);
+    transform: translateY(-1px);
+  }
+}
+
+.song-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.song-text-link {
+  color: var(--song-ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--song-rule-strong);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--song-ink);
+    text-decoration-color: var(--song-gold);
+  }
+}
+
+.song-hero__colophon {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--song-colophon);
+  user-select: none;
+  flex-shrink: 0;
+  padding-right: 0.25rem;
+
+  @media screen and (min-width: 960px) {
+    display: flex;
+  }
+}
+
+.song-colophon-svg {
+  width: 2rem;
+  height: 10rem;
+}
+
+/* ===================================================================== */
+/* HOME BODY (Clean Archival Sheet — ZERO horizontal background lines)   */
+/* ===================================================================== */
+
+.song-body {
+  position: relative;
+  background-color: var(--song-sheet);
+  padding: 3.5rem 0 4.5rem;
+  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.song-body__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ===================================================================== */
+/* SHARED TYPOGRAPHY & SUBPAGES (Publications, Teaching, Single pages)   */
+/* ===================================================================== */
+
 #main {
-  margin-top: 3.5em;
+  margin-top: 2.5em;
 }
 
 .sidebar {
   @media screen and (min-width: $sidebar-screen-min-width) {
-    padding-top: calc(#{$masthead-height} + 1.5em);
+    padding-top: calc(#{$masthead-height} + 1.25em);
   }
 
   .author__name {
-    color: var(--site-ink);
-    font-family: Georgia, serif;
-    font-size: 1.35em;
+    color: var(--song-ink);
+    font-family: var(--song-font-serif);
+    font-size: 1.32em;
   }
 
   .author__bio {
-    color: var(--site-ink-soft);
+    color: var(--song-ink-soft);
     line-height: 1.65;
   }
 
   .author__avatar img {
-    border: 0;
-    border-radius: 12px;
-    box-shadow: 12px 12px 0 var(--site-mist);
+    border: 1px solid var(--song-portrait-frame);
+    border-radius: 6px;
+    padding: 4px;
+    background: var(--song-portrait-bg);
+    box-shadow: none;
   }
 
   .author__urls a {
-    color: var(--site-teal);
+    color: var(--song-accent);
   }
 }
 
 .page,
 .archive {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(215, 224, 220, 0.9);
-  box-shadow: 0 16px 40px rgba(23, 42, 58, 0.06);
-  padding: clamp(1.25rem, 3vw, 3rem);
+  background: var(--song-panel);
+  border: 1px solid var(--song-rule);
+  box-shadow: none;
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  color: var(--song-ink);
 }
 
 .page__title,
 .archive .page__title {
-  color: var(--site-ink);
-  font-family: Georgia, serif;
-  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  color: var(--song-ink);
+  font-family: var(--song-font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
   margin-bottom: 0.9em;
 }
 
 .page__content {
+  color: var(--song-ink);
+
   h2 {
-    color: var(--site-ink);
-    border-bottom: 2px solid var(--site-coral);
-    font-family: Georgia, serif;
-    font-size: 1.45em;
-    margin-top: 2em;
+    color: var(--song-ink);
+    border-bottom: 1px solid var(--song-rule-strong);
+    font-family: var(--song-font-serif);
+    font-size: 1.48em;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    margin-top: 2.1em;
     padding-bottom: 0.45em;
+
+    &:first-child {
+      margin-top: 0;
+    }
   }
 
   h3 {
-    color: var(--site-teal);
-    font-family: Georgia, serif;
+    color: var(--song-accent);
+    font-family: var(--song-font-serif);
+    font-weight: 500;
   }
 
   p,
   li {
-    line-height: 1.75;
+    color: var(--song-ink-soft);
+    line-height: 1.78;
+  }
+
+  strong {
+    color: var(--song-ink);
   }
 
   a {
+    color: var(--song-accent);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--song-gold);
+    }
   }
 }
 
 .archive__item {
-  border-left: 3px solid transparent;
-  margin-bottom: 2.25em;
-  padding: 0.2em 0 0.2em 1.1em;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  border-left: 2px solid transparent;
+  margin-bottom: 2.1em;
+  padding: 0.15em 0 0.15em 1.05em;
+  transition: border-color 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 
   &:hover {
-    border-left-color: var(--site-coral);
+    border-left-color: var(--song-gold);
     transform: translateX(4px);
   }
 }
 
 .archive__item-title {
-  font-family: Georgia, serif;
-  font-size: 1.25em;
+  font-family: var(--song-font-serif);
+  font-size: 1.22em;
 
   a {
-    color: var(--site-ink);
+    color: var(--song-ink);
   }
 }
 
 .page__meta,
 .archive__item-excerpt {
-  color: var(--site-ink-soft);
+  color: var(--song-ink-soft);
+}
+
+.page__footer {
+  background-color: var(--global-footer-bg-color);
+  color: #cdd6d5;
+  border-top: 1px solid var(--song-rule);
+
+  a {
+    color: #e4ebe9;
+  }
 }
 
 @media screen and (max-width: $medium) {
+  .song-hero {
+    min-height: 62vh;
+    padding: 4.5rem 0 3.25rem;
+  }
+
+  .song-hero__inner,
+  .song-body__inner {
+    padding: 0 1.25rem;
+  }
+
+  .song-hero__identity {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .song-portrait-img {
+    width: 84px;
+    height: 84px;
+  }
+
+  .song-body {
+    padding: 2.5rem 0 3.25rem;
+  }
+
   #main {
-    margin-top: 1.5em;
+    margin-top: 1.25em;
   }
 
   .page,
@@ -221,10 +580,6 @@ body {
     border-left: 0;
     border-right: 0;
     padding: 1.25rem;
-  }
-
-  .masthead__menu-item a {
-    letter-spacing: 0.04em;
   }
 }
 

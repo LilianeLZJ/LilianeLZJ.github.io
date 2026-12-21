@@ -1,11 +1,15 @@
 ---
+layout: song-home
 permalink: /
 title: "About me"
-author_profile: true
+author_profile: false
 redirect_from: 
   - /about/
   - /about.html
 ---
+
+About Me
+======
 
 I am **Zhengji Liang (梁政姬)**, a Ph.D. student in the Department of Data and Systems Engineering at The University of Hong Kong, where I am a member of the [JC STEM Lab of Smart Cyber-Physical Industrial Systems](https://cps.hku.hk). My work lies at the exciting intersection of human behavior, sentiment analysis, and robotics. Specifically, I focus on quantifying the unique value of human sentiment within social interactions—exploring how these emotional dynamics influence both financial investment behaviors and human-robot collaboration.
 
@@ -32,6 +36,7 @@ Research Projects
 
 News / Updates
 ======
+* **[Aug 2026]** Won the **Best Technical Design Award** at the IEEE RO-MAN 2026 Robot Design Competition (Kitakyushu, Fukuoka, Japan) for *TILT: A Plant-inspired Tracking and Intelligent Laptop Teammate for Implicit Posture Correction* (with Tsz Pi Liu, Sijin Qu, and Guiyin Tian).
 * **[Jan 2025]** Started my Ph.D. at the Department of Data and Systems Engineering, HKU!
 * **[Oct 2023]** Awarded the MSc(Eng)(IELM) Tony Reynolds Academic Excellence Prize.
 
