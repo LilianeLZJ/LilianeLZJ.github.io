@@ -21,7 +21,7 @@ html[data-theme="day"] {
   --accent-hover: #143c37;
   --accent-ink: #f6f5ef;
   --gold: #a9813f;
-  --colophon: rgba(43, 77, 94, 0.78);
+  --colophon: #223e4a;
   --nav-bg: rgba(214, 228, 223, 0.90);
   --portrait-frame: rgba(24, 35, 37, 0.24);
   --portrait-bg: rgba(255, 255, 255, 0.20);
@@ -44,7 +44,7 @@ html[data-theme="night"] {
   --accent-hover: #d8b779;
   --accent-ink: #091e24;
   --gold: #c9a461;
-  --colophon: rgba(201, 164, 97, 0.82);
+  --colophon: #c9a461;
   --nav-bg: rgba(9, 30, 36, 0.88);
   --portrait-frame: rgba(201, 164, 97, 0.42);
   --portrait-bg: rgba(255, 255, 255, 0.04);
@@ -414,14 +414,25 @@ html[data-theme="night"] .song-hero {
   padding-right: 0.25rem;
 }
 
-.song-colophon-svg {
-  width: 32px;
-  height: 160px;
+.song-colophon-calli {
+  display: block;
+  width: 44px;
+  aspect-ratio: 200 / 806;
+  background-color: var(--colophon);
+  -webkit-mask-image: url('../../images/gewuganxin_mask.png');
+  mask-image: url('../../images/gewuganxin_mask.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 240ms ease;
 }
 
 .song-seal-sm {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 @media screen and (min-width: 960px) {
