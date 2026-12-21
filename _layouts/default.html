@@ -24,7 +24,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="{{ base_path }}/assets/css/song.css" />
+  <link rel="stylesheet" href="{{ base_path }}/assets/css/song.css?v={{ site.time | date: '%s' }}" />
 </head>
 <body>
   <!-- Reusable vector SVG symbols: Xiaozhuan cinnabar seal (梁) & vertical colophon (格物感心) -->
@@ -102,7 +102,7 @@
     <div class="site-nav__inner">
       <a href="{{ base_path }}/" class="site-brand">
         <span class="site-brand__name">{{ site.author.name }}</span>
-        <svg class="site-brand__seal" aria-label="梁"><use href="#song-seal-liang"/></svg>
+        <svg class="site-brand__seal" width="20" height="20" aria-label="梁"><use href="#song-seal-liang"/></svg>
       </a>
 
       <nav class="site-nav__links" aria-label="Primary navigation">
@@ -110,7 +110,7 @@
         <a href="{{ base_path }}/publications/" class="site-nav__link{% if page.url contains '/publications' or page.url contains '/publication/' %} is-active{% endif %}">Publications</a>
         <a href="{{ base_path }}/teaching/" class="site-nav__link{% if page.url contains '/teaching' %} is-active{% endif %}">Teaching</a>
         <button id="themeToggle" type="button" class="theme-switch" aria-label="Switch to night mode" title="Switch to night mode">
-          <svg class="theme-switch__icon" aria-hidden="true"><use id="themeIconUse" href="#song-icon-yue"/></svg>
+          <svg class="theme-switch__icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use id="themeIconUse" href="#song-icon-yue"/></svg>
         </button>
       </nav>
     </div>
@@ -142,7 +142,7 @@
       </div>
 
       <div class="song-footer__sign">
-        <svg class="site-brand__seal" aria-label="梁"><use href="#song-seal-liang"/></svg>
+        <svg class="site-brand__seal" width="20" height="20" aria-label="梁"><use href="#song-seal-liang"/></svg>
         <span>{{ site.author.name }} · {{ site.author.location }}</span>
       </div>
     </div>

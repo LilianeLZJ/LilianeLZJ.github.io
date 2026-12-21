@@ -208,6 +208,8 @@ img {
 .theme-switch__icon {
   width: 18px;
   height: 18px;
+  max-width: 18px;
+  max-height: 18px;
   display: block;
 }
 
@@ -215,6 +217,11 @@ img {
 .theme-switch:focus-visible {
   border-color: var(--gold);
   color: var(--gold);
+}
+
+.theme-switch:focus-visible {
+  outline: 1.5px solid var(--gold);
+  outline-offset: 2px;
 }
 
 /* ===================================================================== */
