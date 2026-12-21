@@ -19,5 +19,6 @@ package-lock.json
 # Ignore folders related to IDEs
 .vscode/
 
-# Ignore files created by MacOS
+# Ignore macOS metadata, including AppleDouble files on external drives
 .DS_Store
+._*
