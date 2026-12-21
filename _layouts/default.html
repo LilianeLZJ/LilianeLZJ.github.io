@@ -78,6 +78,23 @@
           <path d="M33 168 C35 173, 37 179, 37 184"/>
         </g>
       </symbol>
+
+      <!-- 象形/小篆「日」 -->
+      <symbol id="song-icon-ri" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.2 C16.6 3.2, 19.2 6.8, 19.2 12 C19.2 17.2, 16.6 20.8, 12 20.8 C7.4 20.8, 4.8 17.2, 4.8 12 C4.8 6.8, 7.4 3.2, 12 3.2 Z"/>
+          <path d="M9 12 L15 12"/>
+        </g>
+      </symbol>
+
+      <!-- 象形/小篆「月」 -->
+      <symbol id="song-icon-yue" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.8 3.6 C10.2 4.5, 6.8 8.0, 6.8 12.2 C6.8 16.5, 10.3 20.0, 15.0 20.4 C12.0 18.6, 10.7 15.6, 10.7 12.1 C10.7 8.5, 12.0 5.5, 14.8 3.6 Z"/>
+          <path d="M11.6 10.2 L13.8 10.6"/>
+          <path d="M11.6 14.0 L13.8 14.4"/>
+        </g>
+      </symbol>
     </defs>
   </svg>
 
@@ -92,7 +109,9 @@
         <a href="{{ base_path }}/" class="site-nav__link site-nav__link--desktop{% if page.url == '/' or page.url == '/index.html' %} is-active{% endif %}">About</a>
         <a href="{{ base_path }}/publications/" class="site-nav__link{% if page.url contains '/publications' or page.url contains '/publication/' %} is-active{% endif %}">Publications</a>
         <a href="{{ base_path }}/teaching/" class="site-nav__link{% if page.url contains '/teaching' %} is-active{% endif %}">Teaching</a>
-        <button id="themeToggle" type="button" class="theme-switch" aria-label="Toggle day and night theme">夜 · 共契</button>
+        <button id="themeToggle" type="button" class="theme-switch" aria-label="Switch to night mode" title="Switch to night mode">
+          <svg class="theme-switch__icon" aria-hidden="true"><use id="themeIconUse" href="#song-icon-yue"/></svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -134,10 +153,18 @@
       var html = document.documentElement;
       var nav = document.getElementById('siteNav');
       var btn = document.getElementById('themeToggle');
+      var iconUse = document.getElementById('themeIconUse');
 
       function syncLabel() {
         var isNight = html.getAttribute('data-theme') === 'night';
-        if (btn) btn.textContent = isNight ? '昼 · 天青' : '夜 · 共契';
+        var label = isNight ? 'Switch to day mode' : 'Switch to night mode';
+        if (iconUse) {
+          iconUse.setAttribute('href', isNight ? '#song-icon-ri' : '#song-icon-yue');
+        }
+        if (btn) {
+          btn.setAttribute('aria-label', label);
+          btn.setAttribute('title', label);
+        }
       }
 
       syncLabel();

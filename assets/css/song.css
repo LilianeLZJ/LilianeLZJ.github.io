@@ -193,14 +193,22 @@ img {
   background: transparent;
   border: 1px solid var(--rule-strong);
   color: var(--ink);
-  padding: 0.34rem 0.82rem;
-  border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  line-height: 1.25;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  white-space: nowrap;
+  flex-shrink: 0;
   transition: border-color 180ms ease, color 180ms ease;
+}
+
+.theme-switch__icon {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .theme-switch:hover,
